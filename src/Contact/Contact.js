@@ -11,7 +11,7 @@ const Contact = () => {
                     <a href="https://instagram.com/dennis.s.chon/" target="_blank"><img loading="lazy" src={require("../Images/instagram-brands 1.svg").default} alt="" /></a>
                 </div>
                 <div className={styles.copyright}>
-                    ©2025 by Dennis, Seng Chon Chang
+                    ©{new Date().getFullYear()} by Dennis, Seng Chon Chang
                 </div>
             </div>
         </div>
