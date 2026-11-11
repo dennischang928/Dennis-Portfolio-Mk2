@@ -40,7 +40,7 @@ const IntroductionPage = () => {
                         deletionSpeed={70}
                     />
                     <ul className={styles.facts}>
-                        <li>Pursuing a Bachelor of Electrical Engineering in Pennsylvannia State University.</li>
+                        <li>Pursuing a bachelor’s degree in Electrical Engineering at Northeastern University.</li>
                         <li>Creating is my passion.</li>
                         <li>I love Jogging, Photography, and Reading.</li>
                         <li></li>
