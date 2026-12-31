@@ -8,6 +8,7 @@ import Button from '@mui/material/Button';
 
 const Detailed_Project_Page = ({ Cover_Image,
     title,
+    coverAlt = "",
     explaination, tags,
     detail_of_the_project_url,
     details_BTN_text,
@@ -18,21 +19,50 @@ const Detailed_Project_Page = ({ Cover_Image,
     abstract,
     Gallery_Images }) => {
 
+    const openProjectLink = detail_of_the_project_url
+        ? () => window.open(detail_of_the_project_url, "_blank")
+        : undefined;
+
     const Display_Cover_Image = (
         <img
-            onClick={() => {
-                window.open(detail_of_the_project_url, '_blank');
-            }}
+            onClick={openProjectLink}
             loading="lazy"
             src={Cover_Image}
-            alt=""
-            className={styles.coverImage} // Add a class for styling
+            alt={coverAlt}
+            className={openProjectLink ? styles.clickableCover : styles.staticCover}
         />
     );
 
     const Display_Abstract_Images = Abstract_Images.map((e, index) => {
         return <img loading="lazy" className={styles.Display_Abstract_Images} src={e} alt="" key={index} />
     })
+
+    const renderGallery = (columns) => Gallery_Images.length > 0 && (
+        <section className={styles.photo_section} aria-label="Project gallery">
+            <ImageList variant="masonry" cols={columns} gap={12}>
+                {Gallery_Images.map((item) => {
+                    const { src, alt = "", poster } = typeof item === "string" ? { src: item } : item;
+                    return (
+                        <ImageListItem key={src}>
+                            {poster ? (
+                                <video
+                                    className={styles.galleryVideo}
+                                    src={src}
+                                    poster={poster}
+                                    aria-label={alt}
+                                    controls
+                                    playsInline
+                                    preload="none"
+                                />
+                            ) : (
+                                <img loading="lazy" src={src} alt={alt} />
+                            )}
+                        </ImageListItem>
+                    );
+                })}
+            </ImageList>
+        </section>
+    );
 
     return (
         <div className={styles.container}>
@@ -45,16 +75,14 @@ const Detailed_Project_Page = ({ Cover_Image,
                             <p>{explaination}</p>
                             <div className={styles.Tag_Section}>
                                 <ul>
-                                    {tags.map((e) => { return (<li>{e}</li>) })}
+                                    {tags.map((e) => { return (<li key={e}>{e}</li>) })}
                                 </ul>
                             </div>
                         </div>
                         <div className={styles.right}>
-                            <Button className={styles.details_BTN} variant="contained" onClick={() => {
-                                window.open(detail_of_the_project_url, '_blank');
-                            }}>
+                            {openProjectLink && <Button className={styles.details_BTN} variant="contained" onClick={openProjectLink}>
                                 {details_BTN_text}
-                            </Button>
+                            </Button>}
                             <p>Created in {time}<br />By Dennis Chang</p>
                         </div>
                     </div>
@@ -74,17 +102,7 @@ const Detailed_Project_Page = ({ Cover_Image,
                     </div>
                 </div>
 
-                <div className={styles.photo_section}>
-                    <div className={styles.photos}>
-                        <ImageList variant="masonry" cols={3} gap={12}>
-                            {Gallery_Images.map((e, index) => (
-                                <ImageListItem key={index} cols={2}>
-                                    <img loading="lazy" src={e} />
-                                </ImageListItem>
-                            ))}
-                        </ImageList>
-                    </div>
-                </div>
+                {renderGallery(3)}
             </div>
 
             <div className={styles.Mcontainer}>
@@ -96,14 +114,12 @@ const Detailed_Project_Page = ({ Cover_Image,
                         <p>{explaination}</p>
                         <div className={styles.Tag_Section}>
                             <ul>
-                                {tags.map((e) => { return (<li>{e}</li>) })}
+                                {tags.map((e) => { return (<li key={e}>{e}</li>) })}
                             </ul>
                         </div>
-                        <Button className={styles.details_BTN} variant="contained" size="small" onClick={() => {
-                            window.open(detail_of_the_project_url, '_blank');
-                        }}>
+                        {openProjectLink && <Button className={styles.details_BTN} variant="contained" size="small" onClick={openProjectLink}>
                             {details_BTN_text}
-                        </Button>
+                        </Button>}
                         <p className={styles.CreatedTime}>Created in {time}<br />By Dennis Chang</p>
                     </div>
 
@@ -123,17 +139,7 @@ const Detailed_Project_Page = ({ Cover_Image,
                     </div>
                 </div>
 
-                <div className={styles.photo_section}>
-                    <div className={styles.photos}>
-                        <ImageList variant="masonry" cols={2} gap={12}>
-                            {Gallery_Images.map((e, index) => (
-                                <ImageListItem key={index} cols={2}>
-                                    <img loading="lazy" src={e} />
-                                </ImageListItem>
-                            ))}
-                        </ImageList>
-                    </div>
-                </div>
+                {renderGallery(2)}
             </div>
         </div >
     )

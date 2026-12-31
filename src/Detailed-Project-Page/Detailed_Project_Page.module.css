@@ -27,7 +27,7 @@ html {
     height: auto;
 }
 
-@media screen and (min-width: 600px) {
+@media screen and (width > 600px) {
     .Mcontainer {
         display: none;
     }
@@ -46,8 +46,6 @@ html {
     }
 
     .Cover_Section img {
-        cursor: pointer;
-        /* Make the image clickable */
         width: 100%;
         height: 60vh;
         object-fit: cover;
@@ -55,7 +53,11 @@ html {
         /* Add transition for smooth effect */
     }
 
-    .Cover_Section img:hover {
+    .Cover_Section .clickableCover {
+        cursor: pointer;
+    }
+
+    .Cover_Section .clickableCover:hover {
         filter: brightness(0.8);
         /* Darken the image on hover */
     }
@@ -312,4 +314,15 @@ html {
         line-height: 0;
         background-color: var(--Orange-color);
     }
+}
+.Cover_Section .staticCover {
+    object-fit: contain;
+    background-color: #172521;
+}
+
+.galleryVideo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-color: #172521;
 }

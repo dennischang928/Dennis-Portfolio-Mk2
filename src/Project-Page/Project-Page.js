@@ -32,7 +32,7 @@ const Project_Page = ({ id, title, content, thumbnail, backgroundImage, tags }) 
 
     return (
         <div className="Project_Page_container" style={{
-            backgroundImage: `url(${backgroundImage})`,
+            backgroundImage: backgroundImage ? `url(${backgroundImage})` : undefined,
         }} id={id}>
             <div className="NProject_Section">
                 <ProjectTile

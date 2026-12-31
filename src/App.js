@@ -145,6 +145,7 @@ const App = () => {
                         abstract={e.abstract}
                         embed_video={e.embed_video}
                         Cover_Image={e.Cover}
+                        coverAlt={e.coverAlt}
                         Abstract_Images={e.Abstract_Images}
                         Gallery_Images={e.Gallery_Images}
 

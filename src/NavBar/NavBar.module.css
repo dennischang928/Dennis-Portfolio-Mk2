@@ -54,7 +54,7 @@
     height: 1px;
 }
 
-@media screen and (min-width: 600px) {
+@media screen and (width > 600px) {
     .nav {
         padding: 1% 15vw;
         height: 6.5vh;

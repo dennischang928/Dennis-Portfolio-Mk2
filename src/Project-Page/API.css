@@ -1,4 +1,4 @@
-@media screen and (min-width: 600px) {
+@media screen and (width > 600px) {
     .MProject_Section {
         display: none; /* Hide MProject_Section when width >= 1000px */
     }
